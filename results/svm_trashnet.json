@@ -1,0 +1,43 @@
+{
+  "photos": 379,
+  "accuracy": 0.8364,
+  "macro_f1": 0.8376,
+  "per_class": {
+    "cardboard": {
+      "precision": 0.873,
+      "recall": 0.9167,
+      "f1": 0.8943,
+      "photos": 60
+    },
+    "glass": {
+      "precision": 0.7917,
+      "recall": 0.75,
+      "f1": 0.7703,
+      "photos": 76
+    },
+    "metal": {
+      "precision": 0.7302,
+      "recall": 0.7541,
+      "f1": 0.7419,
+      "photos": 61
+    },
+    "paper": {
+      "precision": 0.9176,
+      "recall": 0.8764,
+      "f1": 0.8966,
+      "photos": 89
+    },
+    "plastic": {
+      "precision": 0.8592,
+      "recall": 0.8472,
+      "f1": 0.8531,
+      "photos": 72
+    },
+    "trash": {
+      "precision": 0.8,
+      "recall": 0.9524,
+      "f1": 0.8696,
+      "photos": 21
+    }
+  }
+}
