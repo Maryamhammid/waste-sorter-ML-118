@@ -91,12 +91,4 @@ python -m pytest                 # check the code
 | `results/` | Scores, confusion matrices and mistakes |
 | `tests/` | Automatic checks |
 
-## Limitations
 
-(Member 3: write these with the team. Include one item per photo, items with no class,
-not tested on waste from Pakistan, and the weaker score on RealWaste.)
-
-## Help from AI
-
-(All: say honestly what Claude did, for example that it wrote the first version of the
-code, and what you changed, tested and wrote yourselves.)
