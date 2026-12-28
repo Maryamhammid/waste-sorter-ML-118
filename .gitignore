@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Waste sorter: the photos are downloaded, not stored in Git
+/data/
