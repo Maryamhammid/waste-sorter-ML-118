@@ -1,74 +1,209 @@
 {
   "cardboard": {
     "clean": {
+      "label": "Clean, dry box",
       "action": "sell",
       "prepare": "Remove tape and plastic, flatten the box and keep it dry.",
-      "why": "Clean, dry cardboard is easy to recycle, so scrap dealers usually buy it."
+      "why": "Clean, dry cardboard is easy to recycle, so scrap dealers usually buy it.",
+      "ideas": [
+        "Keep a strong box for storage or for sending a parcel.",
+        "Cut it into drawer dividers."
+      ]
     },
     "greasy": {
+      "label": "Greasy or food-stained",
       "action": "bin",
-      "prepare": "Tear off any clean part and keep that for selling. Bin the greasy part.",
+      "prepare": "Tear off the clean part and add that to your sell pile. Bin the greasy part.",
       "why": "Grease soaks into the fibres and spoils a batch of recycled paper."
     },
     "wet": {
+      "label": "Wet",
       "action": "sell",
       "prepare": "Dry it fully in the sun first. If it has gone mouldy, bin it.",
       "why": "Wet cardboard goes mouldy and weakens, but it can be sold once it is dry."
     },
-    "drink carton": {
-      "action": "bin",
-      "prepare": "Empty it and flatten it. If a carton collection point is near you, take it there instead.",
-      "why": "Drink cartons are layers of paper, plastic and often aluminium, which ordinary paper recyclers cannot separate."
+    "carton": {
+      "label": "Drink carton (milk or juice)",
+      "action": "drop off",
+      "prepare": "Empty it, rinse it and flatten it. Keep cartons apart from paper and take them to a carton collection point. If there is none near you, bin them.",
+      "why": "Drink cartons are layers of paper, plastic and often aluminium, so an ordinary paper recycler cannot use them.",
+      "ideas": [
+        "Cut the top off and use it as a small plant pot."
+      ]
     }
   },
   "paper": {
     "clean": {
+      "label": "Clean and dry",
       "action": "sell",
-      "prepare": "Use the blank side first, then stack it flat and keep it dry.",
-      "why": "Clean, dry paper is easy to recycle, so scrap dealers usually buy it."
+      "prepare": "Stack it flat, tie it and keep it dry. Remove private papers first.",
+      "why": "Clean, dry paper is easy to recycle, so scrap dealers usually buy it.",
+      "careful": "Tear up anything with your ID number, address or bank details.",
+      "ideas": [
+        "Use the blank side for rough work.",
+        "Use it to wrap things that can break."
+      ]
     },
     "greasy": {
+      "label": "Greasy, or a used tissue",
       "action": "bin",
-      "prepare": "Tear off any clean part and keep that for selling. Bin the rest.",
-      "why": "Grease soaks into the fibres and spoils a batch of recycled paper."
+      "prepare": "Tear off any clean part and add that to your sell pile. Bin the rest.",
+      "why": "Grease and dirt soak into the fibres and spoil a batch of recycled paper."
     },
     "wet": {
+      "label": "Wet",
       "action": "sell",
       "prepare": "Spread it out to dry first. If it has gone mouldy or falls apart, bin it.",
       "why": "Wet paper goes mouldy and weakens, but it can be sold once it is dry."
     },
-    "drink carton": {
-      "action": "bin",
-      "prepare": "Empty it and flatten it. If a carton collection point is near you, take it there instead.",
-      "why": "Drink cartons are layers of paper, plastic and often aluminium, which ordinary paper recyclers cannot separate."
+    "carton": {
+      "label": "Drink carton (milk or juice)",
+      "action": "drop off",
+      "prepare": "Empty it, rinse it and flatten it. Keep cartons apart from paper and take them to a carton collection point. If there is none near you, bin them.",
+      "why": "Drink cartons are layers of paper, plastic and often aluminium, so an ordinary paper recycler cannot use them.",
+      "ideas": [
+        "Cut the top off and use it as a small plant pot."
+      ]
     }
   },
   "glass": {
-    "any": {
+    "whole": {
+      "label": "Whole bottle or jar",
       "action": "reuse",
-      "prepare": "Wash whole jars and bottles and use them again, or sell them. If it is broken, wrap it in thick paper, mark it and bin it.",
-      "why": "Whole glass can be washed and used many times. Broken glass can cut the people who collect waste."
+      "prepare": "Wash it with hot, soapy water, soak off the label and let it dry. If you do not need it, sell it whole.",
+      "why": "Whole glass can be washed and used many times.",
+      "careful": "Do not keep food or drink in a bottle that held chemicals or medicine.",
+      "ideas": [
+        "Store spices, lentils or pickle in a jar with a good lid.",
+        "Use a bottle as a vase or to water plants."
+      ]
+    },
+    "broken": {
+      "label": "Broken or cracked",
+      "action": "bin",
+      "prepare": "Wrap it in thick newspaper, tape it, write BROKEN GLASS on it and then bin it.",
+      "why": "Loose pieces cut the people who collect and sort waste.",
+      "careful": "Wear thick gloves or use a dustpan. Do not pick up pieces with bare hands."
+    },
+    "bulb": {
+      "label": "Light bulb or tube light",
+      "action": "drop off",
+      "prepare": "Keep it whole and put it back in a box. Ask an electrical shop if it takes old bulbs. If nobody does, wrap it well and bin it.",
+      "why": "Bulbs are not bottle glass, and some tube lights and energy savers contain a little mercury.",
+      "careful": "If a tube light or energy saver breaks, open the windows and leave the room for a few minutes before you clean up."
     }
   },
   "metal": {
-    "any": {
+    "can": {
+      "label": "Drink can, food tin or lid",
       "action": "sell",
-      "prepare": "Empty and rinse it, then crush cans to save space. Never puncture or crush a spray can.",
-      "why": "Metal can be melted and recycled again and again, so scrap dealers usually buy it."
+      "prepare": "Empty it, rinse it and crush drink cans to save space.",
+      "why": "Metal can be melted and recycled again and again, so scrap dealers usually buy it.",
+      "careful": "The edge of an opened tin is sharp. Push the lid inside.",
+      "ideas": [
+        "Use a clean tin as a pen holder or plant pot."
+      ]
+    },
+    "spray": {
+      "label": "Spray can",
+      "action": "bin",
+      "prepare": "Use it up completely, then bin it whole.",
+      "why": "A spray can stays under pressure even when it seems empty.",
+      "careful": "Never crush, puncture or burn a spray can. It can explode."
+    },
+    "foil": {
+      "label": "Foil or foil tray",
+      "action": "sell",
+      "prepare": "Wipe or rinse it and press many pieces into one ball. If food is baked on, bin it.",
+      "why": "Clean foil is aluminium and can be recycled. Dirty foil usually cannot."
+    },
+    "other": {
+      "label": "Pot, tool, wire or other metal",
+      "action": "sell",
+      "prepare": "Remove plastic or wooden parts if that is easy, and keep different metals apart.",
+      "why": "Solid metal can be melted and recycled, so scrap dealers usually buy it.",
+      "careful": "Do not burn wires to get the metal out. The smoke is poisonous.",
+      "ideas": [
+        "If it still works, give it away or sell it as a used item."
+      ]
     }
   },
   "plastic": {
-    "any": {
+    "bottle": {
+      "label": "Bottle, tub or hard plastic",
       "action": "sell",
-      "prepare": "Empty and rinse it, then let it dry. Bin thin, dirty wrappers and bags.",
-      "why": "Clean, hard plastic such as bottles can be recycled. Thin, dirty plastic usually cannot."
+      "prepare": "Empty it, rinse it, let it dry and crush bottles to save space.",
+      "why": "Clean, hard plastic can be recycled, so scrap dealers usually buy it.",
+      "careful": "Do not use a drink bottle again if it held chemicals.",
+      "ideas": [
+        "Cut a bottle in half to start seedlings.",
+        "Use a tub with a lid to store small things."
+      ]
+    },
+    "bag": {
+      "label": "Clean bag",
+      "action": "reuse",
+      "prepare": "Shake it out, fold it and keep it for the next time you shop.",
+      "why": "Thin bags are hard to recycle, so using them again is the best choice.",
+      "careful": "Keep plastic bags away from babies and small children.",
+      "ideas": [
+        "Use it as a bin liner when it is worn out."
+      ]
+    },
+    "wrapper": {
+      "label": "Dirty wrapper or packet",
+      "action": "bin",
+      "prepare": "Put it in a closed bag so that it does not blow away.",
+      "why": "Snack packets are often layers of plastic and metal, which are hard to recycle.",
+      "careful": "Do not burn plastic. The smoke is poisonous."
     }
   },
   "trash": {
-    "any": {
+    "mixed": {
+      "label": "Dirty or mixed waste",
       "action": "bin",
       "prepare": "Put it in a closed bag before you bin it.",
-      "why": "It is mixed or dirty material that is hard to recycle."
+      "why": "Dirty or mixed material is hard to recycle."
+    },
+    "hygiene": {
+      "label": "Nappy, pad or mask",
+      "action": "bin",
+      "prepare": "Wrap it, put it in a closed bag and wash your hands.",
+      "why": "It can carry germs, so other people should not have to touch it."
+    },
+    "useful": {
+      "label": "Still usable (clothes, shoes, toys)",
+      "action": "reuse",
+      "prepare": "Clean it, then give it to someone who needs it.",
+      "why": "Using a thing for longer is better than recycling it.",
+      "ideas": [
+        "Cut old cotton clothes into cleaning cloths."
+      ]
+    }
+  },
+  "special": {
+    "battery": {
+      "label": "Battery, phone or charger",
+      "action": "drop off",
+      "prepare": "Keep it dry and put tape over the battery ends. Take it to an electronics shop or e-waste collector that accepts it.",
+      "why": "Batteries can start fires and leak harmful chemicals when they are crushed with normal waste.",
+      "careful": "Never crush, open, burn or bin a battery. Keep a swollen one away from anything that can burn."
+    },
+    "medicine": {
+      "label": "Medicine or needle",
+      "action": "drop off",
+      "prepare": "Ask a pharmacy or clinic if it takes old medicine or used needles.",
+      "why": "Old medicine can poison people and animals, and needles can spread disease.",
+      "careful": "Put needles in a hard, closed container. Never put a loose needle in the bin."
+    },
+    "food": {
+      "label": "Food or peels",
+      "action": "bin",
+      "prepare": "Drain it and put it in a closed bag, or compost it.",
+      "why": "Food attracts insects and makes paper and cardboard impossible to sell.",
+      "ideas": [
+        "Bury peels in a pot of soil to make compost."
+      ]
     }
   }
 }

@@ -1,4 +1,4 @@
-"""The agent: decides what to do next with a photo, using three tools.
+"""The agent: finds out what the item is, then gives the right advice.
 
 Tools: classify_photo (our model), ask_user, look_up_rule (rules.json).
 
@@ -14,24 +14,29 @@ from dataclasses import dataclass, field
 from google import genai
 from google.genai import types
 
-from src.config import RULES_JSON
+from src.config import CLASSES, RULES_JSON
 
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MAX_TURNS = 8
-CONDITIONS = ["clean", "greasy", "wet", "drink carton"]
-NEEDS_CONDITION = {"cardboard", "paper"}
 RULES = json.loads(RULES_JSON.read_text(encoding="utf-8"))
 
-BETTER_PHOTO = ("I am not sure what this is. Please upload a clearer photo of one "
-                "item, close up, in good light and on a plain background.")
-CONDITION_QUESTION = "What is the item like: clean and dry, greasy, wet, or a drink carton?"
+# What the user can pick when the model is unsure or wrong.
+MATERIAL_NAMES = {name: name.capitalize() for name in CLASSES}
+MATERIAL_NAMES["trash"] = "Mixed or dirty waste"
+MATERIAL_NAMES["special"] = "Battery, medicine or food"
+
+# The model has no battery class and may call one of these, so always offer it.
+MAY_HIDE_A_BATTERY = {"metal", "plastic", "trash"}
+
+MATERIAL_QUESTION = "What is it made of?"
+KIND_QUESTION = "Which one is it?"
 
 INSTRUCTIONS = """You help people get rid of one waste item from a photo.
 1. Call classify_photo.
-2. If is_confident is false, call ask_user to request a clearer photo.
-3. If the material is paper or cardboard, call ask_user to ask whether the item
-   is clean and dry, greasy, wet, or a drink carton.
+2. If is_confident is false, call ask_user to ask what the item is made of.
+3. Call ask_user to ask which kind of item it is. The app shows the choices.
 4. Call look_up_rule, then answer in at most three short, simple sentences.
+Say something useful for this exact item. Do not just name the material.
 Use only facts from the tools. Never give prices. Never change the rule's action."""
 
 
@@ -41,27 +46,36 @@ def tool(name, description, parameters=None):
 
 
 TOOLS = types.Tool(function_declarations=[
-    tool("classify_photo", "Name the material in the photo and say how sure the model is."),
+    tool("classify_photo", "Name the material and say how sure the model is."),
     tool("ask_user", "Ask the user one question and wait for the answer.",
          {"type": "object", "properties": {"question": {"type": "string"}},
           "required": ["question"]}),
-    tool("look_up_rule", "Get the sell, reuse or bin rule for the classified item."),
+    tool("look_up_rule", "Get the advice for this kind of item."),
 ])
+
+
+def kinds_of(material):
+    """The kinds of item the user can pick for a material, as {name: rule}."""
+    kinds = dict(RULES[material])
+    if material in MAY_HIDE_A_BATTERY:
+        kinds["battery"] = RULES["special"]["battery"]
+    return kinds
 
 
 @dataclass
 class Case:
-    """Everything known about one photo."""
-    image: object
-    prediction: dict | None = None
-    condition: str | None = None
+    """Everything known about one item."""
+    image: object = None
+    prediction: dict | None = None  # what the model said
+    material: str | None = None     # what we believe: from the model or the user
+    kind: str | None = None         # for example "whole" or "broken" glass
     rule: dict | None = None
-    waiting_for: str | None = None  # "condition", "better photo" or None
+    waiting_for: str | None = None  # "material", "kind" or None
     question: str = ""
     message: str = ""
     steps: list = field(default_factory=list)
-    chat: list = field(default_factory=list)        # what Gemini has seen so far
-    open_question: object = None                    # Gemini's unanswered ask_user call
+    chat: list = field(default_factory=list)  # what Gemini has seen so far
+    open_question: object = None              # Gemini's unanswered ask_user call
 
 
 class Agent:
@@ -72,60 +86,93 @@ class Agent:
     # ----- the three tools -----
 
     def classify_photo(self, case):
-        if case.prediction is None:
+        if case.prediction is None and case.image is not None:
             case.prediction = self.classifier.classify(case.image)
+            case.image = None  # the photo is not needed any more
             case.steps.append(f"Model: {case.prediction['material']}, "
                               f"{case.prediction['confidence']:.0%} sure")
-        return {"material": case.prediction["material"],
+            if case.prediction["is_confident"]:
+                case.material = case.prediction["material"]
+        if case.prediction is None:
+            return {"material": case.material, "is_confident": case.material is not None}
+        return {"material": case.material or case.prediction["material"],
                 "confidence": round(case.prediction["confidence"], 2),
-                "is_confident": case.prediction["is_confident"]}
+                "is_confident": case.material is not None}
 
     def ask_user(self, case, question):
-        if case.prediction is None:
+        if case.prediction is None and case.material is None:
             return {"error": "Call classify_photo first."}
-        if not case.prediction["is_confident"]:
-            case.waiting_for = "better photo"
-        elif case.prediction["material"] in NEEDS_CONDITION and case.condition is None:
-            case.waiting_for = "condition"
+        if case.material is None:
+            case.waiting_for = "material"
+        elif case.kind is None:
+            case.waiting_for = "kind"
         else:
             return {"error": "No question is needed. Call look_up_rule."}
         case.question = question
-        case.steps.append(f"Asked the user about: {case.waiting_for}")
+        case.steps.append(f"Asked the user about the {case.waiting_for}")
         return {"status": "waiting for the user"}
 
     def look_up_rule(self, case):
-        if case.prediction is None:
-            return {"error": "Call classify_photo first."}
-        if not case.prediction["is_confident"]:
-            return {"error": "Not confident. Ask for a clearer photo."}
-        material = case.prediction["material"]
-        if material in NEEDS_CONDITION and case.condition is None:
-            return {"error": "Ask the user about the item's condition first."}
-        case.rule = RULES[material][case.condition or "any"]
+        if case.material is None:
+            return {"error": "The material is not known. Ask the user."}
+        if case.kind is None:
+            return {"error": "Ask the user which kind of item it is first."}
+        case.rule = kinds_of(case.material)[case.kind]
         case.steps.append(f"Looked up the rule: {case.rule['action']}")
         return case.rule
 
-    # ----- running a case -----
+    # ----- what the user can do -----
 
     def start(self, image):
         return self.run(Case(image=image))
 
-    def answer(self, case, condition):
-        """Carry on after the user says what the paper or cardboard is like."""
-        if condition not in CONDITIONS:
-            raise ValueError(f"Unknown condition: {condition}")
-        case.condition, case.waiting_for, case.question = condition, None, ""
-        case.steps.append(f"User answered: {condition}")
+    def start_without_photo(self):
+        case = Case(steps=["Started without a photo"])
+        return self.ask_material(case)
+
+    def ask_material(self, case):
+        """The user has no photo, or says the model is wrong."""
+        case.material = case.kind = case.rule = None
+        case.message = ""
+        case.waiting_for, case.question = "material", MATERIAL_QUESTION
+        return case
+
+    def choices(self, case):
+        """The buttons to show for the open question, as (label, value) pairs."""
+        if case.waiting_for == "kind":
+            return [(rule["label"], name) for name, rule in kinds_of(case.material).items()]
+        if case.waiting_for == "material":
+            names = list(MATERIAL_NAMES)
+            if case.prediction:  # put the model's best guesses first
+                scores = case.prediction["scores"]
+                names.sort(key=lambda name: -scores.get(name, -1))
+            return [(MATERIAL_NAMES[name], name) for name in names]
+        return []
+
+    def answer(self, case, value):
+        """Carry on after the user picks one of the choices."""
+        if value not in [name for _, name in self.choices(case)]:
+            raise ValueError(f"Unknown answer: {value}")
+        asked = case.waiting_for
+        if asked == "material":
+            case.material = value
+        else:
+            case.kind = value
+        case.waiting_for, case.question = None, ""
+        case.steps.append(f"User answered: {value}")
         if case.open_question is not None:
-            case.chat.append(types.Content(role="user", parts=[
-                self.reply_to(case.open_question, {"answer": condition})]))
+            reply = self.reply_to(case.open_question, {asked: value})
             case.open_question = None
+        else:
+            reply = types.Part(text=f"The {asked} of my item is: {value}. What should I do?")
+        if self.client is not None:
+            case.chat.append(types.Content(role="user", parts=[reply]))
         return self.run(case)
+
+    # ----- running a case -----
 
     def run(self, case):
         if self.client is None:
-            if not case.steps:
-                case.steps.append("No Gemini key, so the fixed steps are used")
             return self.finish_without_gemini(case)
         try:
             self.run_gemini(case)
@@ -138,7 +185,7 @@ class Agent:
     def run_gemini(self, case):
         if not case.chat:
             case.chat.append(types.Content(role="user", parts=[
-                types.Part(text="I uploaded a photo of one item. What should I do with it?")]))
+                types.Part(text="I took a photo of one item. What should I do with it?")]))
         for _ in range(MAX_TURNS):
             reply = self.client.models.generate_content(
                 model=GEMINI_MODEL, contents=case.chat,
@@ -168,7 +215,7 @@ class Agent:
         if call.name == "classify_photo":
             return self.classify_photo(case)
         if call.name == "ask_user":
-            return self.ask_user(case, (call.args or {}).get("question") or CONDITION_QUESTION)
+            return self.ask_user(case, (call.args or {}).get("question") or KIND_QUESTION)
         if call.name == "look_up_rule":
             return self.look_up_rule(case)
         return {"error": f"There is no tool called {call.name}."}
@@ -184,14 +231,12 @@ class Agent:
         case.chat, case.open_question = [], None
         case.waiting_for, case.question = None, ""
         self.classify_photo(case)
-        if not case.prediction["is_confident"]:
-            self.ask_user(case, BETTER_PHOTO)
-        elif case.prediction["material"] in NEEDS_CONDITION and case.condition is None:
-            self.ask_user(case, CONDITION_QUESTION)
+        if case.material is None:
+            self.ask_user(case, MATERIAL_QUESTION)
+        elif case.kind is None:
+            self.ask_user(case, KIND_QUESTION)
         else:
-            rule = self.look_up_rule(case)
-            case.message = (f"This looks like {case.prediction['material']}. "
-                            f"Advice: {rule['action']}.")
+            self.look_up_rule(case)
         return case
 
 
