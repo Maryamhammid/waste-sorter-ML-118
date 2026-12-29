@@ -1,28 +1,21 @@
 /* One narrow column, like a phone app, on every screen. */
-.gradio-container { width: 100%; max-width: 520px !important; margin: 0 auto !important; }
-.gradio-container main, .tabs, .tabitem { width: 100% !important; }
-#title { text-align: center; }
-#limits { font-size: 0.85rem; opacity: 0.8; }
+.stMainBlockContainer { max-width: 520px; padding-top: 3.5rem; }
+h1 { font-size: 2rem !important; }
 
 /* Big buttons that are easy to tap. */
-#camera { min-height: 64px; font-size: 1.2rem; }
-#choice .wrap { display: grid; gap: 8px; }
-#choice label { min-height: 52px; width: 100%; font-size: 1.05rem; }
+.stButton button, .stLinkButton a { min-height: 48px; border-radius: 10px; }
+button[kind="primary"], a[kind="primary"] {
+    background: #15803d !important; border-color: #15803d !important; color: white !important;
+}
+button[kind="primary"]:disabled { opacity: 0.7; }
+
+/* Keep the photo small, so the answer below it fits on the screen. */
+.st-key-photo img { max-height: 220px; width: auto !important; max-width: 100%;
+                    margin: 0 auto; border-radius: 10px; }
 
 /* The advice card. Each action has its own colour. */
-#advice { padding: 16px; border-radius: 14px; border-left: 8px solid gray; }
-#advice.sell { border-color: #16a34a; background: #16a34a22; }
-#advice.reuse { border-color: #2563eb; background: #2563eb22; }
-#advice.bin { border-color: #6b7280; background: #6b728022; }
-#advice.drop-off { border-color: #d97706; background: #d9770622; }
-#advice blockquote { border-left: 4px solid #dc2626; }
-
-.link-button {
-    display: block; margin: 8px 0; padding: 14px; border-radius: 10px;
-    text-align: center; font-weight: 600; text-decoration: none !important;
-    background: #15803d; color: white !important;
-}
-.link-button.plain { background: transparent; color: inherit !important; border: 1px solid #15803d; }
-
-/* A laptop has no phone camera, so it uses the photo box and its webcam icon. */
-@media (hover: hover) and (pointer: fine) { #camera { display: none; } }
+[class*="st-key-advice-"] { padding: 16px; border-radius: 14px; border-left: 8px solid gray; }
+.st-key-advice-sell { border-color: #16a34a; background: #16a34a22; }
+.st-key-advice-reuse { border-color: #2563eb; background: #2563eb22; }
+.st-key-advice-bin { border-color: #6b7280; background: #6b728022; }
+.st-key-advice-drop-off { border-color: #d97706; background: #d9770622; }

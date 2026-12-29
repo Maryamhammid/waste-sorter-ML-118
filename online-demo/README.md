@@ -10,7 +10,9 @@ https://github.com/Maryamhammid/waste-sorter-ML-118
 - The trained EfficientNet-B0 is saved as an ONNX file, so the server does not need PyTorch.
   It picks the same material as the PyTorch model on all 379 TrashNet test photos.
 - Big photos are made smaller first, to save memory.
+- The page is made with Streamlit instead of Gradio, because Streamlit hosts it for free.
 
-**Run it on a computer:** `pip install -r requirements.txt`, then `python app.py`.
+**Run it on a computer**, from the main project folder: `pip install -r online-demo/requirements.txt`,
+then `python -m streamlit run online-demo/app.py`.
 
 **Data:** trained on [TrashNet](https://github.com/garythung/trashnet) (MIT licence).
