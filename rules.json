@@ -1,0 +1,74 @@
+{
+  "cardboard": {
+    "clean": {
+      "action": "sell",
+      "prepare": "Remove tape and plastic, flatten the box and keep it dry.",
+      "why": "Clean, dry cardboard is easy to recycle, so scrap dealers usually buy it."
+    },
+    "greasy": {
+      "action": "bin",
+      "prepare": "Tear off any clean part and keep that for selling. Bin the greasy part.",
+      "why": "Grease soaks into the fibres and spoils a batch of recycled paper."
+    },
+    "wet": {
+      "action": "sell",
+      "prepare": "Dry it fully in the sun first. If it has gone mouldy, bin it.",
+      "why": "Wet cardboard goes mouldy and weakens, but it can be sold once it is dry."
+    },
+    "drink carton": {
+      "action": "bin",
+      "prepare": "Empty it and flatten it. If a carton collection point is near you, take it there instead.",
+      "why": "Drink cartons are layers of paper, plastic and often aluminium, which ordinary paper recyclers cannot separate."
+    }
+  },
+  "paper": {
+    "clean": {
+      "action": "sell",
+      "prepare": "Use the blank side first, then stack it flat and keep it dry.",
+      "why": "Clean, dry paper is easy to recycle, so scrap dealers usually buy it."
+    },
+    "greasy": {
+      "action": "bin",
+      "prepare": "Tear off any clean part and keep that for selling. Bin the rest.",
+      "why": "Grease soaks into the fibres and spoils a batch of recycled paper."
+    },
+    "wet": {
+      "action": "sell",
+      "prepare": "Spread it out to dry first. If it has gone mouldy or falls apart, bin it.",
+      "why": "Wet paper goes mouldy and weakens, but it can be sold once it is dry."
+    },
+    "drink carton": {
+      "action": "bin",
+      "prepare": "Empty it and flatten it. If a carton collection point is near you, take it there instead.",
+      "why": "Drink cartons are layers of paper, plastic and often aluminium, which ordinary paper recyclers cannot separate."
+    }
+  },
+  "glass": {
+    "any": {
+      "action": "reuse",
+      "prepare": "Wash whole jars and bottles and use them again, or sell them. If it is broken, wrap it in thick paper, mark it and bin it.",
+      "why": "Whole glass can be washed and used many times. Broken glass can cut the people who collect waste."
+    }
+  },
+  "metal": {
+    "any": {
+      "action": "sell",
+      "prepare": "Empty and rinse it, then crush cans to save space. Never puncture or crush a spray can.",
+      "why": "Metal can be melted and recycled again and again, so scrap dealers usually buy it."
+    }
+  },
+  "plastic": {
+    "any": {
+      "action": "sell",
+      "prepare": "Empty and rinse it, then let it dry. Bin thin, dirty wrappers and bags.",
+      "why": "Clean, hard plastic such as bottles can be recycled. Thin, dirty plastic usually cannot."
+    }
+  },
+  "trash": {
+    "any": {
+      "action": "bin",
+      "prepare": "Put it in a closed bag before you bin it.",
+      "why": "It is mixed or dirty material that is hard to recycle."
+    }
+  }
+}
