@@ -1,0 +1,14 @@
+{
+  "trashnet": {
+    "threshold": 0.75,
+    "share_answered": 0.8997,
+    "accuracy_when_answered": 0.9707,
+    "accuracy_without_threshold": 0.9525
+  },
+  "realwaste": {
+    "threshold": 0.75,
+    "share_answered": 0.5333,
+    "accuracy_when_answered": 0.5431,
+    "accuracy_without_threshold": 0.4391
+  }
+}
