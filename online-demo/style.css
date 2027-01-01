@@ -15,7 +15,7 @@ button[kind="primary"]:disabled { opacity: 0.7; }
 
 /* The advice card. Each action has its own colour. */
 [class*="st-key-advice-"] { padding: 16px; border-radius: 14px; border-left: 8px solid gray; }
-.st-key-advice-sell { border-color: #16a34a; background: #16a34a22; }
-.st-key-advice-reuse { border-color: #2563eb; background: #2563eb22; }
-.st-key-advice-bin { border-color: #6b7280; background: #6b728022; }
-.st-key-advice-drop-off { border-color: #d97706; background: #d9770622; }
+[class*="st-key-advice-sell"] { border-color: #16a34a; background: #16a34a22; }
+[class*="st-key-advice-reuse"] { border-color: #2563eb; background: #2563eb22; }
+[class*="st-key-advice-bin"] { border-color: #6b7280; background: #6b728022; }
+[class*="st-key-advice-drop-off"] { border-color: #d97706; background: #d9770622; }

@@ -14,6 +14,7 @@ import streamlit as st
 from src.agent import Agent, make_client
 from src.config import CLASSES, ROOT
 from src.data import load_photo
+from src.mixed_page import mixed_page
 from src.model import WasteClassifier
 from src.pile import (CURRENCY, DEALER_MAP, add_item, items_to, mark_sold,
                       materials_to_sell, new_pile, remove_item, total_worth,
@@ -21,7 +22,7 @@ from src.pile import (CURRENCY, DEALER_MAP, add_item, items_to, mark_sold,
 
 HEADINGS = {"sell": "💰 Sell it", "reuse": "🔁 Reuse it",
             "bin": "🗑️ Bin it", "drop off": "📍 Drop it off"}
-LIMITS = """**Good to know.** Use one item per photo. The model knows six materials and can be
+LIMITS = """**Good to know.** Use one item per photo here. The model knows six materials and can be
 wrong, so correct it when it is. The advice is general, so follow your local rules.
 Your photo is sent to this website to be checked, and the app does not save it to a file.
 Your pile is saved in this browser."""
@@ -274,9 +275,11 @@ st.set_page_config(page_title="Waste Sorter", page_icon=str(ROOT / "icon.png"))
 st.html(ROOT / "style.css")
 st.title("♻️ Waste Sorter", anchor=False)
 st.write("Know what to sell, reuse, drop off or bin.")
-check_tab, pile_tab = st.tabs(["Check an item", "My pile"])
+check_tab, mixed_tab, pile_tab = st.tabs(["One item", "Mixed trash", "My pile"])
 with check_tab:
     check_page()
+with mixed_tab:
+    mixed_page(photo_buttons)
 with pile_tab:
     pile_page()
 browser_storage(key="storage", on_loaded_change=pile_loaded,
