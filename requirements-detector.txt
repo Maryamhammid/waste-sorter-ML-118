@@ -1,0 +1,6 @@
+ultralytics>=8.4
+onnx>=1.17
+onnxslim>=0.1.60
+onnxruntime>=1.20
+pandas>=2.2
+pyarrow>=17
